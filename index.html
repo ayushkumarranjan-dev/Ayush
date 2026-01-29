@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayush Kumar Ranjant - Portfolio</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #0f0f23, #1a1a2e);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1, h2 {
+            text-align: center;
+            margin: 20px 0;
+        }
+        h1 {
+            font-size: 3em;
+            background: linear-gradient(45deg, #00d4ff, #090979);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #00d4ff; }
+            to { text-shadow: 0 0 20px #00d4ff, 0 0 30px #00d4ff; }
+        }
+        /* Header with DP (Static Placeholder) */
+        .header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px 0;
+            position: relative;
+        }
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid #00d4ff;
+            box-shadow: 0 0 20px #00d4ff;
+            overflow: hidden;
+            margin-bottom: 20px;
+            background: #1a1a2e;
+            transition: box-shadow 0.3s ease;
+        }
+        .avatar:hover {
+            box-shadow: 0 0 30px #00d4ff, 0 0 40px #00d4ff;
+        }
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        /* Sections */
+        .section {
+            margin: 50px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+            transition: transform 0.3s ease;
+        }
+        .section:hover {
+            transform: translateY(-5px);
+        }
+        .skills, .projects {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .skill, .project {
+            background: rgba(0, 212, 255, 0.1);
+            margin: 10px;
+            padding: 20px;
+            border-radius: 10px;
+            width: 200px;
+            text-align: center;
+            transition: background 0.3s ease;
+        }
+        .skill:hover, .project:hover {
+            background: rgba(0, 212, 255, 0.3);
+        }
+        /* Particles Animation */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            background: #00d4ff;
+            border-radius: 50%;
+            animation: float 6s linear infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2em; }
+            .avatar { width: 120px; height: 120px; }
+            .skill, .project { width: 150px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    <div class="container">
+        <!-- Header with DP (Static Placeholder) -->
+        <div class="header">
+            <div class="avatar" id="avatar">
+                <img id="dpImage" src="" alt="Display Picture" style="display: none;">
+            </div>
+            <h1>Ayush Kumar Ranjant</h1>
+            <p>BCA Student at Amity University</p>
+        </div>
+
+        <!-- About Section -->
+        <div class="section">
+            <h2>About Me</h2>
+            <p>Hello! I'm Ayush Kumar Ranjant, a passionate BCA student at Amity University. I love coding, designing, and exploring new technologies. This portfolio showcases my journey and projects.</p>
+        </div>
+
+        <!-- Education Section -->
+        <div class="section">
+            <h2>Education</h2>
+            <p><strong>Bachelor of Computer Applications (BCA)</strong><br>Amity University<br>Expected Graduation: [Year]</p>
+        </div>
+
+        <!-- Skills Section -->
+        <div class="section">
+            <h2>Skills</h2>
+            <div class="skills">
+                <div class="skill">HTML & CSS</div>
+                <div class="skill">JavaScript</div>
+                <div class="skill">Python</div>
+                <div class="skill">UI/UX Design</div>
+                <div class="skill">Database Management</div>
+                <div class="skill">Version Control (Git)</div>
+            </div>
+        </div>
+
+        <!-- Projects Section -->
+        <div class="section">
+            <h2>Projects</h2>
+            <div class="projects">
+                <div class="project">
+                    <h3>Portfolio Website</h3>
+                    <p>A futuristic portfolio site with animations.</p>
+                </div>
+                <div class="project">
+                    <h3>Chat App</h3>
+                    <p>A real-time messaging app built with Node.js.</p>
+                </div>
+                <div class="project">
+                    <h3>E-Commerce Site</h3>
+                    <p>A responsive online store using React.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="section">
+            <h2>Contact</h2>
+            <p>Email: ayushkumarranjan@amityonline.com<br>LinkedIn: [Your LinkedIn]<br>GitHub: [Your GitHub]</p>
+        </div>
+    </div>
+
+    <script>
+        // Generate Floating Particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = Math.random() * 5 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+        createParticles();
+    </script>
+</body>
+</html>
